@@ -18,10 +18,10 @@ type VerseViewParams = {
 // export const dynamic = 'force-dynamic';
 
 export default async function VerseView({ params }: VerseViewParams) {
-  const { id: mandala_id, sukta_id } = params;
+  const { id, sukta_id } = params;
   const [verseData, suktaSummaryData] = await Promise.all([
-      fetchVerseDetail(mandala_id, sukta_id),
-      fetchSuktaSummary(mandala_id)
+      fetchVerseDetail(id, sukta_id),
+      fetchSuktaSummary(id)
   ]);
   
   const currentSukta = suktaSummaryData.find(s => s.id.toString() === sukta_id);
@@ -31,8 +31,8 @@ export default async function VerseView({ params }: VerseViewParams) {
       <PageWrapper>
         <div className="container mx-auto px-4 py-8 text-center">
           <h1 className="text-4xl font-bold">Hymn not found.</h1>
-          <Link href={`/mandala/${mandala_id}`}>
-            <Button className="mt-4">Back to Mandala {mandala_id}</Button>
+          <Link href={`/mandala/${id}`}>
+            <Button className="mt-4">Back to Mandala {id}</Button>
           </Link>
         </div>
       </PageWrapper>
@@ -43,9 +43,9 @@ export default async function VerseView({ params }: VerseViewParams) {
     <PageWrapper>
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-            <Link href={`/mandala/${mandala_id}`} className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors mb-4">
+            <Link href={`/mandala/${id}`} className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors mb-4">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Mandala {mandala_id}
+                Back to Mandala {id}
             </Link>
             <h1 className="text-4xl md:text-5xl font-headline font-bold mb-2">
                 {currentSukta.title}
