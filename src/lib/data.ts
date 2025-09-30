@@ -10,6 +10,7 @@ import {
 } from './types';
 import fs from 'fs/promises';
 import path from 'path';
+import 'server-only';
 
 async function fetchData<T>(filePath: string): Promise<T> {
   try {
@@ -22,7 +23,7 @@ async function fetchData<T>(filePath: string): Promise<T> {
     console.error(`Error fetching data from /data/${filePath}:`, error);
     // Return a default or empty state to prevent crashes
     // The calling code should handle this empty state.
-    if (filePath.includes('summary') || filePath.includes('distribution') || filePath.includes('cultural')) {
+    if (filePath.endsWith('.json') && !filePath.includes('trends')) {
         return [] as T;
     }
     return {} as T; 

@@ -4,7 +4,7 @@ import { PageWrapper } from "@/components/layout/PageWrapper";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import ComparisonChart from '@/components/charts/ComparisonChart';
-import { fetchMandalaSummary } from '@/lib/data';
+import { fetchClientMandalaSummary } from '@/lib/client-data';
 import { MandalaSummary } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -16,7 +16,7 @@ export default function ComparePage() {
     useEffect(() => {
         async function loadData() {
             setLoading(true);
-            const data = await fetchMandalaSummary();
+            const data = await fetchClientMandalaSummary();
             setAllMandalas(data);
             setLoading(false);
         }
