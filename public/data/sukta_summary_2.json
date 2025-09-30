@@ -1,0 +1,7 @@
+
+[
+  { "id": 1, "title": "Hymn 2.1", "verse_count": 16, "main_deity": "Agni", "unique_words": 70 },
+  { "id": 2, "title": "Hymn 2.2", "verse_count": 13, "main_deity": "Agni", "unique_words": 65 },
+  { "id": 3, "title": "Hymn 2.3", "verse_count": 11, "main_deity": "Apri", "unique_words": 58 },
+  { "id": 12, "title": "Hymn 2.12", "verse_count": 15, "main_deity": "Indra", "unique_words": 75 }
+]

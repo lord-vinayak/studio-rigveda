@@ -1,0 +1,7 @@
+
+[
+  { "id": 2, "title": "Hymn 5.2", "verse_count": 12, "main_deity": "Agni", "unique_words": 60 },
+  { "id": 40, "title": "Hymn 5.40", "verse_count": 9, "main_deity": "Indra-Surya", "unique_words": 50 },
+  { "id": 83, "title": "Hymn 5.83", "verse_count": 10, "main_deity": "Parjanya", "unique_words": 48 },
+  { "id": 85, "title": "Hymn 5.85", "verse_count": 8, "main_deity": "Varuna", "unique_words": 45 }
+]

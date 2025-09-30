@@ -1,0 +1,7 @@
+
+[
+  { "id": 1, "title": "Hymn 6.1", "verse_count": 13, "main_deity": "Agni", "unique_words": 65 },
+  { "id": 9, "title": "Hymn 6.9", "verse_count": 8, "main_deity": "Agni Vaisvanara", "unique_words": 42 },
+  { "id": 47, "title": "Hymn 6.47", "verse_count": 31, "main_deity": "Indra and others", "unique_words": 110 },
+  { "id": 75, "title": "Hymn 6.75", "verse_count": 19, "main_deity": "Weapons of War", "unique_words": 80 }
+]

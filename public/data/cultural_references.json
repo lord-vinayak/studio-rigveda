@@ -1,0 +1,19 @@
+
+{
+  "tribes": [
+    { "name": "Bharatas", "mentions": [3, 6, 7], "description": "A prominent Rigvedic tribe, victors of the Battle of the Ten Kings." },
+    { "name": "Purus", "mentions": [1, 7], "description": "A major tribe or group of tribes mentioned often." },
+    { "name": "Druhyus", "mentions": [1, 7, 8], "description": "One of the tribal groups mentioned in the Rigveda." },
+    { "name": "Anus", "mentions": [1, 7, 8], "description": "Another tribe mentioned alongside the Druhyus." }
+  ],
+  "rivers": [
+    { "name": "Sarasvati", "mentions": [1, 2, 6, 7, 10], "description": "A sacred river, revered in the Rigveda." },
+    { "name": "Sindhu", "mentions": [1, 8, 10], "description": "The Indus river, a major river of the subcontinent." },
+    { "name": "Parusni", "mentions": [5, 7], "description": "Identified with the modern Ravi River." },
+    { "name": "Ganga", "mentions": [6, 10], "description": "The Ganges river, mentioned less frequently than western rivers." }
+  ],
+  "places": [
+    { "name": "Saptasindhu", "mentions": [1, 4, 8, 9], "description": "The 'land of the seven rivers', the heartland of the Rigveda." },
+    { "name": "Gandhara", "mentions": [1], "description": "A region in the northwest, known for its sheep." }
+  ]
+}

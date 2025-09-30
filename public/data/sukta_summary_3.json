@@ -1,0 +1,7 @@
+
+[
+  { "id": 1, "title": "Hymn 3.1", "verse_count": 23, "main_deity": "Agni", "unique_words": 90 },
+  { "id": 8, "title": "Hymn 3.8", "verse_count": 11, "main_deity": "Sacrificial Post", "unique_words": 50 },
+  { "id": 33, "title": "Hymn 3.33", "verse_count": 13, "main_deity": "Rivers", "unique_words": 62 },
+  { "id": 62, "title": "Hymn 3.62", "verse_count": 18, "main_deity": "Indra and others", "unique_words": 85 }
+]

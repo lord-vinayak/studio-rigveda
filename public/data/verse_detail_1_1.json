@@ -1,0 +1,8 @@
+
+[
+  { "id": 1, "sanskrit_text": "agním īḷe puróhitaṃ yajñásya devám r̥tvíjam, hótāraṃ ratnadhā́tamam", "translation": "Agni I praise, the household priest, the divine minister of the sacrifice, the hotar, the most excellent bestower of treasures.", "meter": "Gāyatrī", "grammar": [{"word": "agním", "analysis": "acc. sg."},{"word": "īḷe", "analysis": "1st sg. pres. mid."}] },
+  { "id": 2, "sanskrit_text": "agníḥ pū́rvebhir ŕ̥ṣibhir ī́ḍyo nū́tanair utá, sá devā́m̐ éhá vakṣati", "translation": "Agni, worthy of praise by ancient and by modern seers, may he bring the gods here.", "meter": "Gāyatrī", "grammar": [{"word": "agníḥ", "analysis": "nom. sg."},{"word": "vakṣati", "analysis": "3rd sg. subj."}] },
+  { "id": 3, "sanskrit_text": "agnínā rayím aśnavat póṣam evá divé-dive, yaśásaṃ vīrávattamam", "translation": "Through Agni may one obtain wealth, and nourishment day by day, glorious and most abounding in heroes.", "meter": "Gāyatrī", "grammar": [{"word": "agnínā", "analysis": "inst. sg."},{"word": "aśnavat", "analysis": "3rd sg. pres. opt."}] },
+  { "id": 4, "sanskrit_text": "ágne yáṃ yajñám adhvaráṃ viśvátaḥ paribhū́r ási, sá íd devéṣu gachati", "translation": "O Agni, the sacrifice and worship which you encompass on every side, that indeed goes to the gods.", "meter": "Gāyatrī", "grammar": [{"word": "ágne", "analysis": "voc. sg."},{"word": "gachati", "analysis": "3rd sg. pres. ind."}] },
+  { "id": 5, "sanskrit_text": "agnír hótā kavíkratuḥ satyáś citráśravastamaḥ, devó devébhir ā́ gamat", "translation": "Agni, the hotar, of inspired wisdom, true and most brilliant in fame, may he, a god, come with the gods.", "meter": "Gāyatrī", "grammar": [{"word": "agnír", "analysis": "nom. sg."},{"word": "gamat", "analysis": "3rd sg. aor. subj."}] }
+]

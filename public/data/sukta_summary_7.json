@@ -1,0 +1,7 @@
+
+[
+  { "id": 1, "title": "Hymn 7.1", "verse_count": 25, "main_deity": "Agni", "unique_words": 95 },
+  { "id": 18, "title": "Hymn 7.18", "verse_count": 25, "main_deity": "Indra", "unique_words": 100 },
+  { "id": 83, "title": "Hymn 7.83", "verse_count": 10, "main_deity": "Indra-Varuna", "unique_words": 50 },
+  { "id": 103, "title": "Hymn 7.103", "verse_count": 10, "main_deity": "Frogs", "unique_words": 48 }
+]

@@ -1,0 +1,7 @@
+
+[
+  { "id": 1, "title": "Hymn 8.1", "verse_count": 34, "main_deity": "Indra", "unique_words": 120 },
+  { "id": 2, "title": "Hymn 8.2", "verse_count": 41, "main_deity": "Indra", "unique_words": 130 },
+  { "id": 48, "title": "Hymn 8.48", "verse_count": 15, "main_deity": "Soma", "unique_words": 70 },
+  { "id": 91, "title": "Hymn 8.91", "verse_count": 7, "main_deity": "Agni", "unique_words": 38 }
+]

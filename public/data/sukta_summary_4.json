@@ -1,0 +1,7 @@
+
+[
+  { "id": 1, "title": "Hymn 4.1", "verse_count": 20, "main_deity": "Agni", "unique_words": 88 },
+  { "id": 26, "title": "Hymn 4.26", "verse_count": 7, "main_deity": "Indra", "unique_words": 40 },
+  { "id": 27, "title": "Hymn 4.27", "verse_count": 5, "main_deity": "The Falcon", "unique_words": 35 },
+  { "id": 58, "title": "Hymn 4.58", "verse_count": 11, "main_deity": "Ghee", "unique_words": 53 }
+]

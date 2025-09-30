@@ -1,0 +1,13 @@
+
+{
+  "1": { "case:nominative": 500, "case:accusative": 450, "case:genitive": 300, "tense:present": 800, "tense:aorist": 200, "tense:perfect": 150 },
+  "2": { "case:nominative": 210, "case:accusative": 190, "case:genitive": 120, "tense:present": 350, "tense:aorist": 90, "tense:perfect": 60 },
+  "3": { "case:nominative": 280, "case:accusative": 250, "case:genitive": 180, "tense:present": 450, "tense:aorist": 110, "tense:perfect": 80 },
+  "4": { "case:nominative": 270, "case:accusative": 240, "case:genitive": 170, "tense:present": 440, "tense:aorist": 100, "tense:perfect": 75 },
+  "5": { "case:nominative": 320, "case:accusative": 290, "case:genitive": 200, "tense:present": 500, "tense:aorist": 130, "tense:perfect": 90 },
+  "6": { "case:nominative": 340, "case:accusative": 310, "case:genitive": 220, "tense:present": 520, "tense:aorist": 140, "tense:perfect": 100 },
+  "7": { "case:nominative": 390, "case:accusative": 350, "case:genitive": 250, "tense:present": 600, "tense:aorist": 160, "tense:perfect": 120 },
+  "8": { "case:nominative": 480, "case:accusative": 420, "case:genitive": 290, "tense:present": 750, "tense:aorist": 220, "tense:perfect": 180 },
+  "9": { "case:nominative": 250, "case:accusative": 220, "case:genitive": 150, "tense:present": 400, "tense:aorist": 80, "tense:perfect": 50 },
+  "10": { "case:nominative": 600, "case:accusative": 550, "case:genitive": 400, "tense:present": 900, "tense:aorist": 250, "tense:perfect": 200 }
+}
