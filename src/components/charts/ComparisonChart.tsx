@@ -1,12 +1,19 @@
 'use client';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import type { MandalaSummary } from '@/lib/types';
-import { ChartTooltipContent } from '@/components/ui/chart';
+import { ChartTooltipContent, ChartContainer, ChartConfig } from '@/components/ui/chart';
 
 type ComparisonChartProps = {
   data: MandalaSummary[];
   dataKey: keyof MandalaSummary;
 };
+
+const chartConfig = {
+    value: {
+        label: 'Value',
+        color: 'hsl(var(--primary))',
+    },
+} satisfies ChartConfig;
 
 export default function ComparisonChart({ data, dataKey }: ComparisonChartProps) {
     const chartData = data.map(m => ({
@@ -16,8 +23,9 @@ export default function ComparisonChart({ data, dataKey }: ComparisonChartProps)
 
   return (
     <div className="h-[300px] w-full">
-      <ResponsiveContainer width="100%" height="100%">
+      <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
         <BarChart 
+            accessibilityLayer
             data={chartData}
             margin={{ top: 5, right: 20, left: 0, bottom: 5 }}
             layout="vertical"
@@ -45,7 +53,7 @@ export default function ComparisonChart({ data, dataKey }: ComparisonChartProps)
           />
           <Bar dataKey="value" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
         </BarChart>
-      </ResponsiveContainer>
+      </ChartContainer>
     </div>
   );
 }

@@ -1,14 +1,20 @@
 'use client';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 import { useMemo, useState } from 'react';
 import { GrammaticalTrends } from '@/lib/types';
-import { ChartTooltipContent } from '@/components/ui/chart';
+import { ChartTooltipContent, ChartContainer, ChartConfig } from '@/components/ui/chart';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
-const colors = {
-  case: ['hsl(var(--chart-1))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3))'],
-  tense: ['hsl(var(--chart-4))', 'hsl(var(--chart-5))', 'hsl(var(--primary))']
-};
+const chartConfig = {
+  case: { label: "Case", color: "hsl(var(--chart-1))" },
+  nominative: { label: "Nominative", color: "hsl(var(--chart-1))" },
+  accusative: { label: "Accusative", color: "hsl(var(--chart-2))" },
+  genitive: { label: "Genitive", color: "hsl(var(--chart-3))" },
+  tense: { label: "Tense", color: "hsl(var(--chart-4))" },
+  present: { label: "Present", color: "hsl(var(--chart-4))" },
+  aorist: { label: "Aorist", color: "hsl(var(--chart-5))" },
+  perfect: { label: "Perfect", color: "hsl(var(--primary))" },
+} satisfies ChartConfig;
 
 export default function GrammarChart({ data }: { data: GrammaticalTrends }) {
   const [feature, setFeature] = useState<'case' | 'tense'>('case');
@@ -39,8 +45,9 @@ export default function GrammarChart({ data }: { data: GrammaticalTrends }) {
             </Select>
         </div>
         <div className="h-[400px] w-full">
-        <ResponsiveContainer width="100%" height="100%">
-            <BarChart 
+        <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
+            <BarChart
+                accessibilityLayer
                 data={chartData}
                 margin={{ top: 5, right: 20, left: 0, bottom: 5, }}
             >
@@ -61,17 +68,17 @@ export default function GrammarChart({ data }: { data: GrammaticalTrends }) {
                 cursor={{ fill: 'hsl(var(--muted))' }}
             />
             <Legend wrapperStyle={{ textTransform: 'capitalize' }} />
-            {keys.map((key, index) => (
+            {keys.map((key) => (
                 <Bar 
                     key={key} 
                     dataKey={key} 
                     stackId="a" 
-                    fill={colors[feature][index % colors[feature].length]} 
+                    fill={`var(--color-${key})`}
                     radius={[4, 4, 0, 0]}
                 />
             ))}
             </BarChart>
-        </ResponsiveContainer>
+        </ChartContainer>
         </div>
     </div>
   );

@@ -1,9 +1,17 @@
 'use client';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import { useMemo, useState } from 'react';
 import { HymnLengthDistribution } from '@/lib/types';
-import { ChartTooltipContent } from '@/components/ui/chart';
+import { ChartTooltipContent, ChartContainer, ChartConfig } from '@/components/ui/chart';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
+
+const chartConfig = {
+    count: {
+        label: 'Hymns',
+        color: 'hsl(var(--chart-4))',
+    },
+} satisfies ChartConfig;
 
 export default function HymnLengthChart({ data }: { data: HymnLengthDistribution }) {
     const [selectedMandala, setSelectedMandala] = useState('1');
@@ -36,8 +44,9 @@ export default function HymnLengthChart({ data }: { data: HymnLengthDistribution
             </Select>
         </div>
         <div className="h-[400px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
+            <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
                 <BarChart 
+                    accessibilityLayer
                     data={chartData}
                     margin={{ top: 5, right: 20, left: 0, bottom: 5 }}
                 >
@@ -66,7 +75,7 @@ export default function HymnLengthChart({ data }: { data: HymnLengthDistribution
                 />
                 <Bar dataKey="count" fill="hsl(var(--chart-4))" radius={[4, 4, 0, 0]} />
                 </BarChart>
-            </ResponsiveContainer>
+            </ChartContainer>
         </div>
     </div>
   );

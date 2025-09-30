@@ -1,8 +1,8 @@
 'use client';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 import { useMemo } from 'react';
 import type { DeityTrends } from '@/lib/types';
-import { ChartTooltipContent } from '@/components/ui/chart';
+import { ChartTooltipContent, ChartContainer, ChartConfig } from '@/components/ui/chart';
 import { useTheme } from 'next-themes';
 
 type ChartDataPoint = {
@@ -23,9 +23,17 @@ const colors = [
 export default function DeityProminenceChart({ data }: { data: DeityTrends }) {
   const { theme } = useTheme();
   
-  const { chartData, deities } = useMemo(() => {
+  const { chartData, deities, chartConfig } = useMemo(() => {
     const deities = Object.keys(data);
     const chartData: ChartDataPoint[] = [];
+    const chartConfig: ChartConfig = {};
+
+    deities.forEach((deity, index) => {
+      chartConfig[deity] = {
+        label: deity,
+        color: colors[index % colors.length],
+      };
+    });
 
     for (let i = 0; i < 10; i++) {
       const dataPoint: ChartDataPoint = { mandala: `M ${i + 1}` };
@@ -34,12 +42,12 @@ export default function DeityProminenceChart({ data }: { data: DeityTrends }) {
       });
       chartData.push(dataPoint);
     }
-    return { chartData, deities };
+    return { chartData, deities, chartConfig };
   }, [data]);
 
   return (
     <div className="h-[400px] w-full">
-      <ResponsiveContainer width="100%" height="100%">
+      <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
         <LineChart
           data={chartData}
           margin={{
@@ -83,7 +91,7 @@ export default function DeityProminenceChart({ data }: { data: DeityTrends }) {
             />
           ))}
         </LineChart>
-      </ResponsiveContainer>
+      </ChartContainer>
     </div>
   );
 }

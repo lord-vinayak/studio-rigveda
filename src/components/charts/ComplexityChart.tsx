@@ -1,7 +1,19 @@
 'use client';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 import type { MandalaSummary } from '@/lib/types';
-import { ChartTooltipContent } from '@/components/ui/chart';
+import { ChartTooltipContent, ChartContainer, ChartConfig } from '@/components/ui/chart';
+
+const chartConfig = {
+  "Avg Verses/Hymn": {
+    label: "Avg Verses/Hymn",
+    color: "hsl(var(--chart-1))",
+  },
+  "Avg Words/Verse": {
+    label: "Avg Words/Verse",
+    color: "hsl(var(--chart-2))",
+  },
+} satisfies ChartConfig;
+
 
 export default function ComplexityChart({ data }: { data: MandalaSummary[] }) {
     const chartData = data.map(m => ({
@@ -12,8 +24,9 @@ export default function ComplexityChart({ data }: { data: MandalaSummary[] }) {
 
   return (
     <div className="h-[400px] w-full">
-      <ResponsiveContainer width="100%" height="100%">
+      <ChartContainer config={chartConfig} className="min-h-[200px] w-full">
         <BarChart 
+            accessibilityLayer
             data={chartData}
             margin={{ top: 5, right: 20, left: 0, bottom: 5 }}
         >
@@ -38,7 +51,7 @@ export default function ComplexityChart({ data }: { data: MandalaSummary[] }) {
           <Bar dataKey="Avg Verses/Hymn" fill="hsl(var(--chart-1))" radius={[4, 4, 0, 0]} />
           <Bar dataKey="Avg Words/Verse" fill="hsl(var(--chart-2))" radius={[4, 4, 0, 0]} />
         </BarChart>
-      </ResponsiveContainer>
+      </ChartContainer>
     </div>
   );
 }
