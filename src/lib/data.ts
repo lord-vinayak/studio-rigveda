@@ -8,21 +8,21 @@ import {
   HymnLengthDistribution,
   CulturalData,
 } from './types';
+import fs from 'fs/promises';
+import path from 'path';
 
-async function fetchData<T>(path: string): Promise<T> {
+async function fetchData<T>(filePath: string): Promise<T> {
   try {
-    // Fetch from the public/data directory
-    const response = await fetch(`/data/${path}`);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch /data/${path}: ${response.statusText}`);
-    }
-    return await response.json();
+    // Because this function can run on the server, we read from the filesystem directly.
+    // The path is relative to the project root.
+    const fullPath = path.join(process.cwd(), 'public', 'data', filePath);
+    const fileContent = await fs.readFile(fullPath, 'utf-8');
+    return JSON.parse(fileContent);
   } catch (error) {
-    console.error(`Error fetching data from /data/${path}:`, error);
+    console.error(`Error fetching data from /data/${filePath}:`, error);
     // Return a default or empty state to prevent crashes
-    // Use an empty object for objects and an empty array for arrays.
     // The calling code should handle this empty state.
-    if (path.includes('summary') || path.includes('distribution') || path.includes('cultural')) {
+    if (filePath.includes('summary') || filePath.includes('distribution') || filePath.includes('cultural')) {
         return [] as T;
     }
     return {} as T; 
